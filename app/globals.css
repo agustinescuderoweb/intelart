@@ -1,26 +1,91 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030711;
+  --foreground: #f5f8ff;
+  --primary: #00c8ff;
+  --secondary: #0047ff;
+  --surface: #06152e;
+  --border: #142d50;
+  --muted: #94a3b8;
+  --header-height: 88px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--secondary);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+.container-intelart {
+  width: min(1280px, 92%);
+  margin-inline: auto;
+}
+
+.text-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--secondary),
+    var(--primary)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: rgba(8, 24, 44, 0.65);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 184, 255, 0.12);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 75px;
+  }
 }
